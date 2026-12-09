@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#b8d9e8"><title>작은 하루 — A Little Day</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading"><div class="loading-mark">✿</div><h1>작은 하루</h1><p>바람이 부는 마을을 준비하고 있어요...</p><div class="load-track"><i id="loadBar"></i></div></div>
+<div id="game">
+<canvas id="world"></canvas>
+<div class="vignette"></div>
+<header class="top-hud">
+ <div class="identity"><div class="avatar">하</div><div><b>나의 하루</b><small>평범하고 소중한 하루</small></div></div>
+ <div class="clock-card"><div id="weatherIcon">☀️</div><div><b id="clock">08:00</b><small id="period">맑은 낮</small></div><div class="clock-divider"></div><div><b id="weather">맑음</b><small id="temperature">22°C</small></div></div>
+ <div class="wallet">₩ <b id="money">5,000</b><small>내 용돈</small></div>
+</header>
+<div class="left-hud"><div class="location-tag">현재 위치 <b id="location">햇살 마을 중앙광장</b></div><div class="mini-map"><div class="map-road"></div><div class="map-dot" id="mapDot"></div><span>햇살 마을</span></div></div>
+<div class="right-hud"><div class="quest-title">오늘의 작은 일</div><p id="questText">마을을 천천히 둘러보세요.</p><div class="quest-progress"><i id="questProgress"></i></div><small id="questCount">산책 중</small></div>
+<div id="interaction" class="interaction">E 키를 눌러 상호작용</div>
+<div id="toast" class="toast"></div>
+<div id="dialog" class="modal hidden"><div class="modal-card"><button class="close" id="closeDialog">×</button><div class="modal-kicker" id="dialogRole">마을 주민</div><h2 id="dialogName">안녕하세요!</h2><p id="dialogText"></p><div id="dialogActions" class="dialog-actions"></div></div></div>
+<div id="shop" class="modal hidden"><div class="modal-card shop-card"><button class="close" id="closeShop">×</button><div class="modal-kicker">SUNNY MART · MARKET</div><h2>햇살 마트</h2><p>먹고 싶은 걸 골라 장바구니에 담아보세요.</p><div id="products" class="products"></div><div class="checkout"><span>합계 <b id="total">₩0</b></span><button id="checkout">계산하기</button></div></div></div>
+<div id="inventory" class="modal hidden"><div class="modal-card"><button class="close" id="closeInventory">×</button><div class="modal-kicker">MY BAG</div><h2>가방</h2><div id="bagItems" class="bag-items"></div></div></div>
+<div id="help" class="help"><span>W A S D 이동</span><span>마우스 시점</span><span>Shift 달리기</span><span>E 상호작용</span><span>F 자동차 타기</span><span>Tab 가방</span></div>
+<div class="bottom-hud"><div class="tool-pill"><span>🌱</span><b>오늘도 좋은 하루!</b></div><div class="quick-actions"><button id="bagButton">가방</button><button id="mapButton">마을 안내</button><button id="sitButton">잠시 쉬기</button></div></div>
+<div id="mapModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeMap">×</button><div class="modal-kicker">TOWN GUIDE</div><h2>햇살 마을 안내</h2><div class="map-list"><span>🏫 별빛 초등학교</span><span>🛒 햇살 마트</span><span>🏪 구름 편의점</span><span>⚽ 푸른 잔디 운동장</span><span>🌳 바람 공원</span><span>🏡 주택가 · 카페 · 도서관</span></div><p>건물 앞에서 E 키를 눌러 안으로 들어가 보세요.</p></div></div>
+</div>
+<script type="module" src="game.js"></script>
+</body></html>
